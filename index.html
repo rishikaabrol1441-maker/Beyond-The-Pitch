@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond The Pitch — Season 1: Rishabh Pant</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #080808;
+    --paper: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --surface: #101010;
+    --surface2: #161616;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* LISTEN BAR (inside nav) */
+  .listen-bar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .listen-bar-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    margin-right: 0.3rem;
+    white-space: nowrap;
+  }
+  .listen-bar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: rgba(245,240,232,0.65);
+    text-decoration: none;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+    white-space: nowrap;
+  }
+  .listen-bar-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+  .lb-icon { font-size: 0.8rem; }
+
+  /* NAV */
+  /* TOP BAR */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 300;
+    background: var(--gold);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 2rem;
+    height: 44px;
+    transition: background 0.4s;
+  }
+  .top-bar.scrolled { background: var(--gold); }
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+  }
+  .top-bar-centre {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    justify-content: flex-end;
+  }
+  .top-bar-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .top-bar-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: rgba(0,0,0,0.45);
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-right: 0.2rem;
+  }
+  .top-bar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.7rem;
+    background: rgba(0,0,0,0.1);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.18s, color 0.18s;
+    white-space: nowrap;
+  }
+  .top-bar-link:hover { background: rgba(0,0,0,0.22); color: #fff; }
+  .top-bar-icon { font-size: 0.75rem; }
+  .top-bar-nav {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .top-bar-nav:hover { opacity: 1; }
+  .top-bar-insta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .top-bar.scrolled {
+    background: rgba(201,168,76,0.97);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 6rem 5.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.7s 0.1s both;
+  }
+  .pill-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.6); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 8.5vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.7s 0.2s both;
+  }
+  .hero-title .gold { color: var(--gold); }
+
+  .hero-rule {
+    width: 70px; height: 2px;
+    background: var(--gold);
+    margin: 1.8rem 0;
+    animation: fadeUp 0.6s 0.35s both;
+  }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgba(245,240,232,0.52);
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.45s both;
+  }
+
+  .hero-host {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.32);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.5s both;
+  }
+  .hero-host strong { color: rgba(245,240,232,0.65); font-weight: 500; }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.6s both; }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid rgba(245,240,232,0.18);
+    color: var(--paper);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* HERO RIGHT */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 55% 50%, rgba(15,8,0,0.1) 0%, rgba(8,8,8,0.92) 70%);
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0; width: 45%;
+    background: linear-gradient(to right, var(--ink), transparent);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .hero-bg-text {
+    position: absolute;
+    bottom: -2rem; right: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20rem;
+    line-height: 0.85;
+    color: rgba(201,168,76,0.04);
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cricket-ball {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #e74c3c 0%, #9b0000 58%, #500000 100%);
+    box-shadow:
+      inset -22px -22px 45px rgba(0,0,0,0.65),
+      inset 8px 8px 25px rgba(255,90,90,0.12),
+      0 0 90px rgba(183,28,28,0.22),
+      0 0 180px rgba(183,28,28,0.08);
+    position: relative;
+    z-index: 3;
+    animation: ballFloat 7s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .cricket-ball::before, .cricket-ball::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,200,180,0.28);
+    inset: 15%;
+  }
+  .cricket-ball::before { transform: rotate(28deg) scaleX(0.38); }
+  .cricket-ball::after  { transform: rotate(-28deg) scaleX(0.38); }
+  @keyframes ballFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-16px) rotate(4deg); }
+    66% { transform: translateY(-6px) rotate(-3deg); }
+  }
+
+  /* MARQUEE */
+  .marquee { background: var(--gold); padding: 0.6rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; animation: ticker 24s linear infinite; }
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+    margin: 0 1.6rem;
+  }
+  .marquee-track .sep { opacity: 0.3; margin: 0; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+  .stat { padding: 2rem 2rem; border-right: 1px solid var(--border); text-align: center; }
+  .stat:last-child { border-right: none; }
+  .stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; color: var(--gold); line-height: 1; display: block; }
+  .stat-l { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.35); margin-top: 0.3rem; display: block; }
+
+  /* SECTION UTILITIES */
+  .sec-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;
+  }
+  .sec-eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--gold); display: inline-block; }
+  .sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 3.2vw, 3.2rem); letter-spacing: 0.03em; line-height: 1; }
+
+  /* EPISODES */
+  .episodes-section { padding: 6rem 5.5rem; }
+  .eps-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5rem; }
+  .ep-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .ep-row {
+    display: grid;
+    grid-template-columns: 72px 1fr 30px;
+    grid-template-rows: auto auto;
+    align-items: start;
+    background: var(--surface);
+    padding: 2.2rem 2.5rem;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    gap: 0 2rem;
+    transition: background 0.22s, border-color 0.22s;
+    cursor: default;
+  }
+  .ep-row:hover { background: var(--surface2); border-left-color: var(--gold); }
+  .ep-num { align-self: start; padding-top: 0.2rem; }
+
+  .ep-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: rgba(201,168,76,0.16);
+    line-height: 1;
+    transition: color 0.22s;
+  }
+  .ep-row:hover .ep-num { color: rgba(201,168,76,0.32); }
+
+  .ep-meta-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+  .ep-tag { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .ep-date { font-size: 0.62rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.28); }
+  .ep-title-text { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; line-height: 1.3; }
+  .ep-desc-text { font-size: 0.82rem; color: rgba(245,240,232,0.42); line-height: 1.65; max-width: 680px; }
+
+  .ep-arrow { font-size: 1.1rem; color: rgba(245,240,232,0.18); transition: color 0.22s, transform 0.22s; }
+  .ep-row:hover .ep-arrow { color: var(--gold); transform: translateX(4px); }
+
+  /* ABOUT */
+  .about-section {
+    padding: 6rem 5.5rem;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-section::after {
+    content: 'BTP';
+    position: absolute; right: -2rem; bottom: -5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22rem;
+    color: rgba(201,168,76,0.022);
+    pointer-events: none; user-select: none;
+  }
+  .about-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(201,168,76,0.015));
+    border: 1px solid rgba(201,168,76,0.16);
+    padding: 3rem;
+    position: relative;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: -1px; left: 2.5rem;
+    width: 48px; height: 3px;
+    background: var(--gold);
+  }
+  .about-card-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    color: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+  .about-card-attr { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+  .about-text { font-size: 0.93rem; line-height: 1.85; color: rgba(245,240,232,0.55); margin-bottom: 1.2rem; }
+
+  .host-block {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-top: 2rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .host-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #8b6914);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--ink); flex-shrink: 0;
+  }
+  .host-label { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.28); display: block; margin-bottom: 0.2rem; }
+  .host-name { font-size: 0.92rem; font-weight: 500; color: var(--paper); }
+
+  /* LISTEN */
+  .listen-section { padding: 5rem 5.5rem; text-align: center; }
+  .listen-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; margin: 0.5rem 0 0.6rem; }
+  .listen-sub { font-size: 0.8rem; color: rgba(245,240,232,0.32); letter-spacing: 0.12em; margin-bottom: 2.8rem; }
+
+  .platforms { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .plat-btn {
+    display: flex; align-items: center; gap: 0.65rem;
+    padding: 0.85rem 1.8rem;
+    border: 1px solid rgba(245,240,232,0.1);
+    color: var(--paper); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.2s;
+  }
+  .plat-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); transform: translateY(-3px); }
+  .plat-icon { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 5.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .foot-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 0.1em; }
+  .foot-copy { font-size: 0.68rem; color: rgba(245,240,232,0.22); letter-spacing: 0.08em; }
+  .foot-links { display: flex; gap: 1.5rem; }
+  .foot-links a { font-size: 0.66rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.3); text-decoration: none; transition: color 0.2s; }
+  .foot-links a:hover { color: var(--gold); }
+
+  /* FADE ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* EPISODE PLATFORM BUTTONS */
+  .ep-platforms {
+    grid-column: 2 / 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .ep-plat-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.85rem;
+    border: 1px solid rgba(201,168,76,0.22);
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+    white-space: nowrap;
+  }
+  .ep-plat-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.09);
+  }
+  .ep-plat-btn .ep-plat-icon { font-size: 0.75rem; }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--paper);
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* MOBILE DRAWER */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(8,8,8,0.98);
+    z-index: 190;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open {
+    display: flex;
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu-divider {
+    width: 40px; height: 1px;
+    background: var(--border);
+  }
+  .mobile-listen-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 320px;
+  }
+  .mobile-listen-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.15em;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold) !important;
+    border-radius: 2px;
+  }
+
+  /* TABLET */
+  @media (max-width: 960px) {
+    .top-bar { grid-template-columns: 1fr auto; padding: 0 1.2rem; height: 48px; }
+    .top-bar-centre { display: none; }
+    .top-bar-right .top-bar-nav { display: none; }
+    .top-bar-label { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: 100svh; }
+    .hero-left { padding: 6rem 1.8rem 3.5rem; justify-content: flex-end; }
+    .hero-right { height: 220px; order: -1; }
+    .hero-title { font-size: clamp(4rem, 14vw, 6rem); }
+    .hero-sub { font-size: 1rem; max-width: 100%; }
+    .hero-cta { flex-direction: column; gap: 0.75rem; }
+    .btn-gold, .btn-ghost { width: 100%; text-align: center; justify-content: center; padding: 1rem; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 1.4rem 1rem; }
+
+    .episodes-section { padding: 3.5rem 1.2rem; }
+    .eps-header { flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+    .sec-title { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+    .ep-row { grid-template-columns: 44px 1fr; gap: 0 1rem; padding: 1.4rem 1rem; }
+    .ep-platforms { grid-column: 2 / 3; }
+    .ep-num { font-size: 2rem; }
+    .ep-arrow { display: none; }
+    .ep-title-text { font-size: 1.05rem; }
+    .ep-desc-text { font-size: 0.78rem; }
+
+    .about-section { grid-template-columns: 1fr; padding: 3.5rem 1.2rem; gap: 2.5rem; }
+    .about-section::after { display: none; }
+    .about-card { padding: 2rem 1.5rem; }
+    .about-card-quote { font-size: 1.1rem; }
+
+    .listen-section { padding: 3.5rem 1.2rem; }
+    .platforms { gap: 0.7rem; }
+    .plat-btn { padding: 0.75rem 1.2rem; font-size: 0.74rem; flex: 1 1 calc(50% - 0.35rem); justify-content: center; }
+
+    footer { flex-direction: column; gap: 1.2rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+
+  /* SMALL MOBILE */
+  @media (max-width: 480px) {
+    .hero-left { padding: 6.5rem 1.2rem 3rem; }
+    .hero-title { font-size: clamp(3.5rem, 16vw, 5rem); }
+    .pill { font-size: 0.58rem; letter-spacing: 0.2em; }
+    .stat-n { font-size: 2rem; }
+    .ep-row { padding: 1.2rem 0.9rem; }
+    .plat-btn { flex: 1 1 100%; }
+    .about-text { font-size: 0.88rem; }
+    .marquee-track span { font-size: 0.78rem; margin: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="nav">
+  <div class="top-bar-left">
+    <span class="top-bar-logo">Beyond The Pitch</span>
+  </div>
+  <div class="top-bar-centre">
+    <span class="top-bar-label">Listen on</span>
+    <a href="https://open.spotify.com/episode/5IJ4k8N1pellQwVTD9okHD" target="_blank" class="top-bar-link"><span class="top-bar-icon">🎵</span> Spotify</a>
+    <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94" target="_blank" class="top-bar-link"><span class="top-bar-icon">🎧</span> Amazon Music</a>
+    <a href="https://www.jiosaavn.com/shows/beyond-the-pitch/1/hJw38gszOkM_" target="_blank" class="top-bar-link"><span class="top-bar-icon">🎶</span> JioSaavn</a>
+    <a href="https://gaana.com/podcast/health/english/beyond-the-pitch" target="_blank" class="top-bar-link"><span class="top-bar-icon">📻</span> Gaana</a>
+    <a href="https://beyond-the-pitch.captivate.fm/rssfeed" target="_blank" class="top-bar-link"><span class="top-bar-icon">📡</span> RSS</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#episodes" class="top-bar-nav">Episodes</a>
+    <a href="#about" class="top-bar-nav">About</a>
+    <a href="#listen" class="top-bar-nav">Listen</a>
+    <a href="https://www.instagram.com/btp.officialpodcast" target="_blank" class="top-bar-nav top-bar-insta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>Instagram</span>
+    </a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#episodes" class="mobile-nav-link">Episodes</a>
+  <a href="#about" class="mobile-nav-link">About</a>
+  <a href="#listen" class="mobile-nav-link">Listen</a>
+  <a href="https://www.instagram.com/btp.officialpodcast" target="_blank" class="mobile-nav-link">Instagram</a>
+  <div class="mobile-menu-divider"></div>
+  <div class="mobile-listen-links">
+    <a href="https://beyond-the-pitch.captivate.fm/spotify" target="_blank">🎵 Spotify</a>
+    <a href="https://beyond-the-pitch.captivate.fm/amazon" target="_blank">🎧 Amazon</a>
+    <a href="https://www.jiosaavn.com/shows/beyond-the-pitch/1/hJw38gszOkM_" target="_blank">🎶 JioSaavn</a>
+    <a href="https://gaana.com/podcast/health/english/beyond-the-pitch" target="_blank">📻 Gaana</a>
+    <a href="https://beyond-the-pitch.captivate.fm/rssfeed" target="_blank">📡 RSS</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="pill"><span class="pill-dot"></span> Now Streaming — Season 1</div>
+    <h1 class="hero-title">Beyond<br><span class="gold">The</span><br>Pitch</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">The bio-chemistry of survival, the science of recovery, and the human mind behind India's most extraordinary comeback story.</p>
+    <p class="hero-host">Hosted by <strong>Rishika Abrol</strong></p>
+    <div class="hero-cta">
+      <a href="https://beyond-the-pitch.captivate.fm/spotify" target="_blank" class="btn-gold">
+        <span>▶</span> Listen on Spotify
+      </a>
+      <a href="#episodes" class="btn-ghost">All Episodes</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-grad"></div>
+    <div class="cricket-ball"></div>
+    <div class="hero-bg-text">RP</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>RISHABH PANT</span><span class="sep">✦</span>
+    <span>BEYOND THE PITCH</span><span class="sep">✦</span>
+    <span>BRUISED NOT BROKEN</span><span class="sep">✦</span>
+    <span>SCARS OF SURVIVAL</span><span class="sep">✦</span>
+    <span>RISE OF THE PHOENIX</span><span class="sep">✦</span>
+    <span>DOUBT TO DARE</span><span class="sep">✦</span>
+    <span>STRENGTH IN STILLNESS</span><span class="sep">✦</span>
+    <span>RISHIKA ABROL</span><span class="sep">✦</span>
+    <span>SEASON ONE</span><span class="sep">✦</span>
+    <span>RISHABH PANT</span><span class="sep">✦</span>
+    <span>BEYOND THE PITCH</span><span class="sep">✦</span>
+    <span>BRUISED NOT BROKEN</span><span class="sep">✦</span>
+    <span>SCARS OF SURVIVAL</span><span class="sep">✦</span>
+    <span>RISE OF THE PHOENIX</span><span class="sep">✦</span>
+    <span>DOUBT TO DARE</span><span class="sep">✦</span>
+    <span>STRENGTH IN STILLNESS</span><span class="sep">✦</span>
+    <span>RISHIKA ABROL</span><span class="sep">✦</span>
+    <span>SEASON ONE</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat fade-up">
+    <span class="stat-n">5</span>
+    <span class="stat-l">Episodes</span>
+  </div>
+  <div class="stat fade-up" style="transition-delay:0.1s">
+    <span class="stat-n">S1</span>
+    <span class="stat-l">Current Season</span>
+  </div>
+  <div class="stat fade-up" style="transition-delay:0.2s">
+    <span class="stat-n">7+</span>
+    <span class="stat-l">Countries Streaming</span>
+  </div>
+  <div class="stat fade-up" style="transition-delay:0.3s">
+    <span class="stat-n">∞</span>
+    <span class="stat-l">Resilience</span>
+  </div>
+</div>
+
+<!-- EPISODES -->
+<section class="episodes-section" id="episodes">
+  <div class="eps-header">
+    <div>
+      <div class="sec-eyebrow">All Episodes</div>
+      <h2 class="sec-title">Season 1 — Rishabh Pant</h2>
+    </div>
+
+  </div>
+
+  <div class="ep-list">
+
+    <div class="ep-row fade-up">
+      <div class="ep-num">01</div>
+      <div class="ep-body">
+        <div class="ep-meta-top">
+          <span class="ep-tag">The Accident</span>
+          <span class="ep-date">25 Dec 2025</span>
+        </div>
+        <div class="ep-title-text">Rishabh Pant — Bruised Not Broken</div>
+        <div class="ep-desc-text">The horrific incident that took place early morning on 30th December 2022 — a deep dive into the details of that day and the full extent of the injuries suffered.</div>
+      </div>
+      <div class="ep-arrow">→</div>
+      <div class="ep-platforms">
+        <a href="https://open.spotify.com/episode/5IJ4k8N1pellQwVTD9okHD" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎵</span> Spotify</a>
+        <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94/episodes/c100f47b-50f5-478f-bd35-b6228ce56678/beyond-the-pitch-rishabh-pant---bruised-not-broken" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎧</span> Amazon Music</a>
+        <a href="https://gaana.com/podcast/health/english/beyond-the-pitch/rishabh-pant-bruised-not-broken" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">📻</span> Gaana</a>
+        <a href="https://www.jiosaavn.com/shows/rishabh-pant-bruised-not-broken/P86-pJUZnCI_" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎶</span> JioSaavn</a>
+      </div>
+    </div>
+
+    <div class="ep-row fade-up" style="transition-delay:0.08s">
+      <div class="ep-num">02</div>
+      <div class="ep-body">
+        <div class="ep-meta-top">
+          <span class="ep-tag">Survival · ft. Dr. Rohan Goel</span>
+          <span class="ep-date">25 Dec 2025</span>
+        </div>
+        <div class="ep-title-text">Rishabh Pant — Scars of Survival</div>
+        <div class="ep-desc-text">From emergency surgeries to months of uncertainty — how survival became the first victory, before recovery, before comeback.</div>
+      </div>
+      <div class="ep-arrow">→</div>
+      <div class="ep-platforms">
+        <a href="https://open.spotify.com/episode/46iXcrKObpuAgNpnioCk9n" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎵</span> Spotify</a>
+        <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94/episodes/9e2d7d63-65e8-4a47-aa87-0d92ddd12eb4/beyond-the-pitch-rishabh-pant---scars-of-survival-ft-dr-rohan-goel" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎧</span> Amazon Music</a>
+        <a href="https://gaana.com/podcast/health/english/beyond-the-pitch/rishabh-pant-scars-of-survival-ft-dr-rohan-goel" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">📻</span> Gaana</a>
+        <a href="https://www.jiosaavn.com/shows/rishabh-pant-scars-of-survival-ft.-dr.-rohan-goel/Qy5W4Megwa4_" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎶</span> JioSaavn</a>
+      </div>
+    </div>
+
+    <div class="ep-row fade-up" style="transition-delay:0.16s">
+      <div class="ep-num">03</div>
+      <div class="ep-body">
+        <div class="ep-meta-top">
+          <span class="ep-tag">Recovery & Rehab</span>
+          <span class="ep-date">2 Mar 2026</span>
+        </div>
+        <div class="ep-title-text">Rishabh Pant — Rise of the Phoenix</div>
+        <div class="ep-desc-text">The science that rebuilt Pant from the inside out — structured loading, neural rewiring, and how disciplined progression turned recovery into a true second debut.</div>
+      </div>
+      <div class="ep-arrow">→</div>
+      <div class="ep-platforms">
+        <a href="https://open.spotify.com/episode/7gQWVhNtEgRZDD3N6em3wj" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎵</span> Spotify</a>
+        <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94/episodes/62181949-7535-46b3-8230-d97edc29643f/beyond-the-pitch-rishabh-pant---rise-of-the-phoenix" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎧</span> Amazon Music</a>
+        <a href="https://gaana.com/podcast/health/english/beyond-the-pitch/rise-of-the-phoenix-0110-7254" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">📻</span> Gaana</a>
+        <a href="https://www.jiosaavn.com/shows/rishabh-pant-rise-of-the-phoenix/kRCgUocXBx8_" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎶</span> JioSaavn</a>
+      </div>
+    </div>
+
+    <div class="ep-row fade-up" style="transition-delay:0.24s">
+      <div class="ep-num">04</div>
+      <div class="ep-body">
+        <div class="ep-meta-top">
+          <span class="ep-tag">Mental Health · ft. Ms. Adishree Khandelwal</span>
+          <span class="ep-date">9 Mar 2026</span>
+        </div>
+        <div class="ep-title-text">Rishabh Pant — Doubt to Dare</div>
+        <div class="ep-desc-text">The unseen mental battle of recovery — how athletes rebuild identity, confidence, and resilience after trauma, and why healing the mind is as crucial as healing the body.</div>
+      </div>
+      <div class="ep-arrow">→</div>
+      <div class="ep-platforms">
+        <a href="https://open.spotify.com/episode/2i19B4Xw42YnPl9lPhyQAq" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎵</span> Spotify</a>
+        <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94/episodes/a4c54be6-a49c-4ed3-83a7-b156ee1aecc0/beyond-the-pitch-rishabh-pant---doubt-to-dare-ft-ms-adishree-khandelwal" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎧</span> Amazon Music</a>
+        <a href="https://gaana.com/podcast/health/english/beyond-the-pitch/rishabh-pant-doubt-to-dare-ft-ms-adishree-khandelwal" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">📻</span> Gaana</a>
+        <a href="https://www.jiosaavn.com/shows/rishabh-pant-doubt-to-dare-ft.-ms.-adishree-khandelwal/Bl,wKgfA9E0_" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎶</span> JioSaavn</a>
+      </div>
+    </div>
+
+    <div class="ep-row fade-up" style="transition-delay:0.32s">
+      <div class="ep-num">05</div>
+      <div class="ep-body">
+        <div class="ep-meta-top">
+          <span class="ep-tag">Nutrition & Recovery · ft. Ms. Manisha Bhagat</span>
+          <span class="ep-date">16 Mar 2026</span>
+        </div>
+        <div class="ep-title-text">Rishabh Pant — Strength in Stillness</div>
+        <div class="ep-desc-text">From rebuilding movement to restoring strength from within — the biological side of recovery that often goes unseen. How nutrition becomes a critical part of rehabilitation, supporting tissue repair, strengthening immunity, and restoring energy after severe trauma.</div>
+      </div>
+      <div class="ep-arrow">→</div>
+      <div class="ep-platforms">
+        <a href="https://open.spotify.com/episode/6qu27fO0wNoh101fLti28x?si=ud73nvYnQwqd_J3KhH-tww" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎵</span> Spotify</a>
+        <a href="https://music.amazon.com/podcasts/f69d9fe8-a68d-4e16-9878-fcc8683cfb94/episodes/4381d718-810a-45d2-a3f6-16d8e032cdb1/beyond-the-pitch-rishabh-pant---strength-in-stillness-ft-ms-manisha-bhagat" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎧</span> Amazon Music</a>
+        <a href="https://gaana.com/podcast/health/english/beyond-the-pitch/rishabh-pant-strength-in-stillness-ft-ms-manisha-bhagat" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">📻</span> Gaana</a>
+        <a href="https://www.jiosaavn.com/shows/rishabh-pant-strength-in-stillness-ft.-ms.-manisha-bhagat/JvpVs2AR4eM_" target="_blank" class="ep-plat-btn"><span class="ep-plat-icon">🎶</span> JioSaavn</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="fade-up">
+    <div class="about-card">
+      <p class="about-card-quote">"This is a space for reflection, learning, and deeper understanding — where stories aren't rushed, and resilience is examined."</p>
+      <span class="about-card-attr">— Beyond The Pitch</span>
+    </div>
+  </div>
+  <div class="fade-up" style="transition-delay:0.1s">
+    <div class="sec-eyebrow">About The Show</div>
+    <h2 class="sec-title" style="margin-bottom:1.5rem;">The Bio-Chemistry<br>of Extraordinary</h2>
+    <p class="about-text">Beyond The Pitch explores the biochemical aspect of sports performance, injuries, and recovery. Each season, we go deep into the stories behind extraordinary moments — not just what happened, but what it cost, what it changed, and what it reveals about resilience, systems, and the human mind.</p>
+    <p class="about-text">Through long-form conversations and expert perspectives, we unpack journeys of survival, recovery, and reinvention.</p>
+    <div class="host-block">
+      <div class="host-avatar">RA</div>
+      <div>
+        <span class="host-label">Your Host</span>
+        <span class="host-name">Rishika Abrol</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section class="listen-section" id="listen">
+  <div class="sec-eyebrow" style="justify-content:center;">Available On</div>
+  <h2 class="listen-title">Listen Free, Everywhere</h2>
+  <p class="listen-sub">New episodes streaming now</p>
+  <div class="platforms">
+    <a href="https://beyond-the-pitch.captivate.fm/spotify" target="_blank" class="plat-btn fade-up">
+      <span class="plat-icon">🎵</span> Spotify
+    </a>
+    <a href="https://beyond-the-pitch.captivate.fm/amazon" target="_blank" class="plat-btn fade-up" style="transition-delay:0.08s">
+      <span class="plat-icon">🎧</span> Amazon Music
+    </a>
+    <a href="https://www.jiosaavn.com/shows/beyond-the-pitch/1/hJw38gszOkM_" target="_blank" class="plat-btn fade-up" style="transition-delay:0.16s">
+      <span class="plat-icon">🎶</span> JioSaavn
+    </a>
+    <a href="https://gaana.com/podcast/health/english/beyond-the-pitch" target="_blank" class="plat-btn fade-up" style="transition-delay:0.24s">
+      <span class="plat-icon">📻</span> Gaana
+    </a>
+    <a href="https://beyond-the-pitch.captivate.fm/rssfeed" target="_blank" class="plat-btn fade-up" style="transition-delay:0.32s">
+      <span class="plat-icon">📡</span> RSS Feed
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">BTP</div>
+  <p class="foot-copy">© 2026 Rishika Abrol · Beyond The Pitch</p>
+  <div class="foot-links">
+    <a href="https://beyond-the-pitch.captivate.fm/spotify" target="_blank">Spotify</a>
+    <a href="https://www.jiosaavn.com/shows/beyond-the-pitch/1/hJw38gszOkM_" target="_blank">JioSaavn</a>
+    <a href="https://beyond-the-pitch.captivate.fm/rssfeed" target="_blank">RSS</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-nav-link, .mobile-listen-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
